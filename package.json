@@ -1,0 +1,64 @@
+{
+  "name": "@neural-maps/react",
+  "version": "1.0.2",
+  "description": "React adapter for Neural Maps, with reactive options, lifecycle ownership and server-rendered SVG.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Pedro Moreno Trujillo",
+  "homepage": "https://maps.neuralui.org",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PedroMorenoTrujillo/neural-maps-react.git"
+  },
+  "bugs": {
+    "url": "https://github.com/PedroMorenoTrujillo/neural-maps-react/issues"
+  },
+  "keywords": [
+    "neural-maps",
+    "react",
+    "maps",
+    "geojson",
+    "topojson",
+    "typescript",
+    "ssr"
+  ],
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "README.es.md",
+    "src"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "peerDependencies": {
+    "@neural-maps/web": "1.0.3",
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@neural-maps/web": "1.0.3",
+    "@types/jsdom": "30.0.0",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
+    "jsdom": "31.3.0",
+    "playwright-core": "1.66.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.1.2",
+    "world-atlas": "2.0.2"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && npm run test:types && node --test tests/*.test.mjs",
+    "check": "npm test && npm pack --dry-run --ignore-scripts",
+    "test:types": "tsc -p tests/types/tsconfig.json"
+  }
+}
